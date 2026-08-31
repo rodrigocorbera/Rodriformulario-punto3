@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mostrar el mayor</title>
+</head>
+<body>
+    <h1>Comparar dos números</h1>
+
+    <label for="numero1">Primer número:</label>
+    <input type="text" id="numero1">
+
+    <br><br>
+
+    <label for="numero2">Segundo número:</label>
+    <input type="text" id="numero2">
+
+    <br><br>
+
+    <button onclick="mostrarMayor()">Mostrar mayor</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function mostrarMayor() {
+            const numero1 = Number(document.getElementById("numero1").value);
+            const numero2 = Number(document.getElementById("numero2").value);
+            const resultado = document.getElementById("resultado");
+
+            if (isNaN(numero1) || isNaN(numero2)) {
+                resultado.textContent = "Ingrese dos números válidos.";
+            } else if (numero1 > numero2) {
+                resultado.textContent = "El mayor es: " + numero1;
+            } else if (numero2 > numero1) {
+                resultado.textContent = "El mayor es: " + numero2;
+            } else {
+                resultado.textContent = "Los dos números son iguales.";
+            }
+        }
+    </script>
+</body>
+</html>
